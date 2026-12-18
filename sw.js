@@ -1,7 +1,7 @@
 // Caches the app shell so the base-station check works with no signal.
 // Carrier tiles you've already looked up are cached too, so revisited areas work offline.
 // Map tiles and address lookups still need a connection.
-const C='rtk-check-v2';
+const C='rtk-check-v3';
 const SHELL=['./','index.html','manifest.webmanifest','icon.svg',
  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js',
  'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css',

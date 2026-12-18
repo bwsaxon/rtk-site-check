@@ -182,7 +182,7 @@ const CAR=[['AT&T',0,1],['T-Mobile',3,4],['Verizon',6,7]]; // name, 4G bit, carr
 const TILES=new Map();
 function tileFor(name){
   if(!TILES.has(name))TILES.set(name,(async()=>{
-    const r=await fetch(BDC_BASE+name+'.bin.gz');
+    let r;for(let i=0;;i++){try{r=await fetch(BDC_BASE+name+'.bin.gz');break}catch(e){if(i>=2)throw e;await new Promise(s=>setTimeout(s,600*(i+1)))}}
     if(r.status===404)return new Uint8Array(0); // no carrier reports coverage in this parent cell
     if(!r.ok)throw new Error('HTTP '+r.status);
     let b=new Uint8Array(await r.arrayBuffer());
